@@ -7,5 +7,6 @@ void *beware_overflow(void *ptr, size_t nmemb, size_t size)
     if (__builtin_mul_overflow(nmemb, size, &res))
         return NULL;
 
-    return ptr + res;
+    char *cptr = ptr;
+    return cptr + res;
 }
