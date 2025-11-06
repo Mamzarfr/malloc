@@ -47,6 +47,9 @@ void blka_free(struct blk_meta *blk)
 
 void blka_pop(struct blk_allocator *blka)
 {
+    if (!blka->meta)
+        return;
+
     struct blk_meta *tmp = blka->meta;
     blka->meta = blka->meta->next;
     blka_free(tmp);
